@@ -2,11 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<base href="/showcase/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奇點書廊｜Singularity Gallery</title>
 <meta name="description" content="六個已上線的網頁作品：匠心文管、同桌、精打細算、益智合輯、MarkPilot 行銷領航、配線配電工作台。">
 <meta property="og:title" content="奇點書廊｜Singularity Gallery">
-<meta property="og:image" content="img/brand/og.png">
+<meta property="og:image" content="https://jiangxinlab.com/showcase/img/brand/og.png">
+<meta property="og:url" content="https://jiangxinlab.com/">
 <meta property="og:description" content="六個已上線的網頁作品，點開就能用。">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">
@@ -278,6 +280,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tn=s=>s.replace('img/','img/t/');
 const host=u=>u.replace(/^https:\/\//,'').replace(/\/$/,'');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* in-page links scroll without putting #section in the address bar */
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const t=document.getElementById(l.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+if(location.hash){const id=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);addEventListener('load',()=>document.getElementById(id)?.scrollIntoView())}
 const N=A.length;
 
 /* ---------- brand mark: one corridor layer per work ---------- */
