@@ -34,10 +34,10 @@ img{user-select:none;-webkit-user-drag:none}
 .brand .bw small{font:600 clamp(11px,1.1vw,14px)/1 Inter,sans-serif;letter-spacing:.38em;color:#BFD8EE}
 .tag{margin:-8px 0 0;font:700 clamp(20px,2.2vw,30px)/1.45 "Noto Sans TC",sans-serif;color:#F2B45A;letter-spacing:.04em}
 .brand .fr{transform-box:view-box;transform-origin:146px 100px;animation:frIn 1.8s cubic-bezier(.25,.6,.25,1) both}
-.brand .core{transform-box:fill-box;transform-origin:center;animation:coreIn 1.6s ease-out both,coreP 3.2s ease-in-out infinite}
+.brand .core{filter:drop-shadow(0 0 5px #F2B45A) drop-shadow(0 0 12px #F2B45Aaa);transform-box:fill-box;transform-origin:center;animation:coreIn 1.6s ease-out both,coreP 3.2s ease-in-out infinite}
 @keyframes frIn{from{opacity:0;transform:scale(.05)}}
 @keyframes coreIn{from{opacity:0;transform:scale(0)}}
-@keyframes coreP{50%{opacity:.55}}
+@keyframes coreP{50%{opacity:.75}}
 #hero.off .brand .core{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.brand .fr,.brand .core{animation:none}}
 /* ===== hero ===== */
@@ -276,7 +276,7 @@ const a=fr[0],b=fr[n-1];
 g+=`<line x1="${a[0]}" y1="${a[2]}" x2="${vx}" y2="${vy}" stroke="#BFD8EE" stroke-opacity=".35"/><line x1="${a[0]}" y1="${a[3]}" x2="${vx}" y2="${vy}" stroke="#BFD8EE" stroke-opacity=".35"/>`;
 for(let k=n-1;k>=0;k--){const[x0,x1,y0,y1,f]=fr[k],w=k?Math.max(1.6,11*Math.pow(f,1.5)):11,op=k?(.45+.5*(1-k/n)).toFixed(2):1;
  g+=`<path class="fr" style="animation-delay:${(.3+(n-1-k)*.32).toFixed(2)}s" d="M${x1.toFixed(1)} ${y0.toFixed(1)}H${x0.toFixed(1)}V${y1.toFixed(1)}H${x1.toFixed(1)}" fill="none" stroke="${k?'#BFD8EE':'#F2B45A'}" stroke-opacity="${op}" stroke-width="${w.toFixed(1)}"/>`}
-g+=`<g class="core" style="animation-delay:${(1.2+n*.32).toFixed(2)}s,${(2.8+n*.32).toFixed(2)}s"><circle cx="${vx}" cy="${vy}" r="12" fill="#F2B45A" fill-opacity=".3"/><circle cx="${vx}" cy="${vy}" r="5.5" fill="#FFF3DC"/></g>`;
+g+=`<g class="core" style="animation-delay:${(1.2+n*.32).toFixed(2)}s,${(2.8+n*.32).toFixed(2)}s"><circle cx="${vx}" cy="${vy}" r="20" fill="#F2B45A" fill-opacity=".14"/><circle cx="${vx}" cy="${vy}" r="12" fill="#F2B45A" fill-opacity=".45"/><circle cx="${vx}" cy="${vy}" r="6" fill="#FFFBF0"/></g>`;
 $('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><span class="bw"><small>SINGULARITY GALLERY</small></span>`})();
 /* ---------- hero wall ---------- */
 const pool=A.flatMap(a=>a.D.length?a.D:a.M);
