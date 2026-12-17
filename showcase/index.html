@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>匠心作品集｜網頁作品展示</title>
+<title>奇點書廊｜Singularity Gallery</title>
 <meta name="description" content="六個已上線的網頁作品：匠心文管、同桌、精打細算、益智合輯、MarkPilot 行銷領航、配線配電工作台。">
-<meta property="og:title" content="匠心作品集｜網頁作品展示">
+<meta property="og:title" content="奇點書廊｜Singularity Gallery">
 <meta property="og:image" content="img/brand/og.png">
 <meta property="og:description" content="六個已上線的網頁作品，點開就能用。">
 <meta property="og:type" content="website">
@@ -31,8 +31,8 @@ img{user-select:none;-webkit-user-drag:none}
 .brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px);text-decoration:none}
 .brand svg{width:clamp(64px,7vw,96px);height:auto;flex:none;overflow:visible}
 .brand .bw{display:grid;gap:4px}
-.brand .bw b{font:900 clamp(22px,2.4vw,32px)/1 "Noto Sans TC",sans-serif;letter-spacing:.06em;color:#F4F1EA}
-.brand .bw small{font:600 clamp(10px,1vw,13px)/1 Inter,sans-serif;letter-spacing:.32em;color:#8FA3BA}
+.brand .bw small{font:600 clamp(11px,1.1vw,14px)/1 Inter,sans-serif;letter-spacing:.38em;color:#BFD8EE}
+.tag{margin:-8px 0 0;font:700 clamp(20px,2.2vw,30px)/1.45 "Noto Sans TC",sans-serif;color:#F2B45A;letter-spacing:.04em}
 .brand .fr{transform-box:view-box;transform-origin:146px 100px;animation:frIn .9s cubic-bezier(.2,.7,.2,1) both}
 .brand .core{transform-box:fill-box;transform-origin:center;animation:coreIn 1.2s ease-out both,coreP 3.2s ease-in-out infinite}
 @keyframes frIn{from{opacity:0;transform:scale(.05)}}
@@ -224,8 +224,9 @@ nav a::before{content:"";position:absolute;inset:-15px}
 <section id="hero">
  <div class="wallbg" aria-hidden="true"><div class="plane" id="plane"></div></div>
  <div class="hl">
-  <a class="brand" href="#hero" id="brand" aria-label="匠心作品集 JIANGXIN LAB WORKS"></a>
-  <h1>我做的<br><em>網頁作品</em></h1>
+  <a class="brand" href="#hero" id="brand" aria-label="奇點書廊 SINGULARITY GALLERY"></a>
+  <h1><em>奇點書廊</em></h1>
+  <p class="tag">從一個念頭開始，下一格<br>留給下一個點子</p>
   <p class="lead">從工程文書、聚會官網、生活工具、益智遊戲、行銷平台到配線考試練習，六個都已經上線，點開就能用。</p>
   <div class="stats" id="stats"></div>
   <div class="ctl" style="justify-content:start"><a class="btn mag" href="#jiangxin-wenguan" style="--ac:#8ab4ff">開始看作品 ↓</a><a class="btn ghost" href="#wall">六個一次看</a></div>
@@ -276,7 +277,7 @@ g+=`<line x1="${a[0]}" y1="${a[2]}" x2="${vx}" y2="${vy}" stroke="#BFD8EE" strok
 for(let k=n-1;k>=0;k--){const[x0,x1,y0,y1,f]=fr[k],w=k?Math.max(1.6,11*Math.pow(f,1.5)):11,op=k?(.45+.5*(1-k/n)).toFixed(2):1;
  g+=`<path class="fr" style="animation-delay:${(.15+(n-1-k)*.12).toFixed(2)}s" d="M${x1.toFixed(1)} ${y0.toFixed(1)}H${x0.toFixed(1)}V${y1.toFixed(1)}H${x1.toFixed(1)}" fill="none" stroke="${k?'#BFD8EE':'#F2B45A'}" stroke-opacity="${op}" stroke-width="${w.toFixed(1)}"/>`}
 g+=`<g class="core" style="animation-delay:${(.2+n*.12).toFixed(2)}s,${(1.4+n*.12).toFixed(2)}s"><circle cx="${vx}" cy="${vy}" r="9" fill="#F2B45A" fill-opacity=".28"/><circle cx="${vx}" cy="${vy}" r="4" fill="#FFF3DC"/></g>`;
-$('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><span class="bw"><b>匠心作品集</b><small>JIANGXIN LAB · WORKS</small></span>`})();
+$('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><span class="bw"><small>SINGULARITY GALLERY</small></span>`})();
 /* ---------- hero wall ---------- */
 const pool=A.flatMap(a=>a.D.length?a.D:a.M);
 $('#plane').innerHTML=Array.from({length:6},(_,c)=>{const items=Array.from({length:6},(_,k)=>pool[(c*5+k*7)%pool.length]);return `<div class="col">${[...items,...items].map(s=>`<img src="${tn(s)}" alt="" decoding="async">`).join('')}</div>`}).join('');
