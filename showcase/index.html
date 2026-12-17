@@ -173,6 +173,8 @@ img{user-select:none;-webkit-user-drag:none}
 .flip .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 22%,#0b0e13);border-color:var(--c);padding:22px;display:grid;align-content:center;gap:10px}
 .flip .bk a{color:var(--c);font-weight:700;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:14px;text-align:center}
+footer.site{font-size:12.5px;line-height:1.9;opacity:.75;padding:40px 20px calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);margin-top:24px}
+footer.site p{margin:0}footer.site a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer.site a:hover{color:#fff}
 
 /* ===== lightbox ===== */
 #lb{position:fixed;inset:0;z-index:50;background:#05070bf0;display:none;place-items:center;perspective:1400px;padding:clamp(10px,3vw,40px);touch-action:none;overscroll-behavior:contain;user-select:none}
@@ -245,6 +247,12 @@ nav a::before{content:"";position:absolute;inset:-15px}
  <div class="grid" id="grid"></div>
  <footer>滑過或點卡片翻面，點網址直接打開</footer>
 </section>
+
+<footer class="site">
+ <p>畫面為示範資料，實際功能以各作品網站為準</p>
+ <p>聯絡：<a href="mailto:jiangxinwenguan@gmail.com">jiangxinwenguan@gmail.com</a></p>
+ <p>© 2026 奇點書廊 · jiangxinlab.com</p>
+</footer>
 
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
