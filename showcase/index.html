@@ -185,6 +185,12 @@ img{user-select:none;-webkit-user-drag:none}
 .flip .fr div{display:flex;align-items:center;gap:12px}
 .flip .fr img{width:56px;height:56px;border-radius:14px}
 .flip .bk{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 22%,#0b0e13);border-color:var(--c);padding:22px;display:grid;align-content:center;gap:10px}
+.flip .share{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:#0b0e13aa;color:#fff;font:inherit;font-size:13.5px;cursor:pointer;transition:background .2s,transform .15s}
+.flip .share:hover{background:color-mix(in srgb,var(--c) 35%,#0b0e13)}.flip .share:active{transform:scale(.95)}
+.flip .share.ok{background:color-mix(in srgb,var(--c) 45%,#0b0e13);border-color:var(--c)}
+.flip .share.mini{position:absolute;top:12px;right:12px;z-index:2;padding:9px;gap:6px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);backface-visibility:hidden;transform:translateZ(2px)}
+.flip .share.mini span:empty{display:none}
+@media(hover:hover){.flip .share.mini{display:none}}
 .flip .bk a{color:var(--c);font-weight:700;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:14px;text-align:center}
 footer.site{font-size:12.5px;line-height:1.9;opacity:.75;padding:40px 20px calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);margin-top:24px}
@@ -293,6 +299,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tn=s=>s.replace('img/','img/t/');
 const host=u=>u.replace(/^https:\/\//,'').replace(/\/$/,'');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();return ok}}
+document.addEventListener('click',async e=>{const b=e.target.closest('.share');if(!b)return;e.preventDefault();e.stopPropagation();const ok=await copyText(b.dataset.u),sp=b.querySelector('span');b.classList.add('ok');const old=b._t??sp.textContent;b._t=old;sp.textContent=ok?'已複製 ✓':'請長按網址複製';b.setAttribute('aria-live','polite');clearTimeout(b._h);b._h=setTimeout(()=>{b.classList.remove('ok');sp.textContent=old},1800)});
 /* in-page links scroll without putting #section in the address bar */
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const t=document.getElementById(l.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})});
 /* on jiangxinlab.com the page lives at the root: drop /showcase/ from old links and bookmarks */
@@ -358,7 +366,7 @@ $('#apps').innerHTML=A.map((a,i)=>`<section class="app${i%2?' rev':''}" id="${a.
  </div>
 </section>`).join('');
 
-$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a></div></div>`).join('');
+$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a><button class="share" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>分享・複製網址</span></button></div><button class="share mini" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></div>`).join('');
 const secs=[{id:'hero',n:'首頁',c:'#fff'},...A,{id:'wall',n:'全部作品',c:'#fff'}];
 $('#nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-n="${esc(s.n)}" style="--c:${s.c}" aria-label="${esc(s.n)}"></a>`).join('');
 
@@ -565,7 +573,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;
 $$('section').forEach(s=>io.observe(s));
 
 /* flip cards */
-$$('.flip').forEach(f=>{f.addEventListener('click',e=>{if(e.target.closest('a'))return;f.classList.toggle('f')});f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('f')})});
+$$('.flip').forEach(f=>{f.addEventListener('click',e=>{if(e.target.closest('a,.share'))return;f.classList.toggle('f')});f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('f')})});
 
 /* magnetic buttons */
 $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{if(RM)return;const q=b.getBoundingClientRect();b.style.setProperty('--mx',`${(e.clientX-q.left-q.width/2)*.25}px`);b.style.setProperty('--my',`${(e.clientY-q.top-q.height/2)*.35}px`)});b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})});
