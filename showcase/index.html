@@ -347,7 +347,8 @@ if(G3){
  Object.assign(controls,{enableDamping:true,dampingFactor:.08,enablePan:false,minDistance:1.6,maxDistance:22,minPolarAngle:0,maxPolarAngle:Math.PI,rotateSpeed:.9,autoRotateSpeed:1.2});
  const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(4,8,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=6;
  Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:40});
- scene.add(key,new T.HemisphereLight(0xdfe8ff,0x1a1f28,.6));
+ const rim=new T.DirectionalLight(0xb8c8ff,.7);rim.position.set(-6,5,-7);
+ scene.add(key,rim,new T.HemisphereLight(0xdfe8ff,0x1a1f28,.6));
  const ground=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.35}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  const loader=new T.TextureLoader(),TX=new Map();
  const tex=src=>{if(!TX.has(src)){const t=loader.load(src);t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());TX.set(src,t)}return TX.get(src)};
@@ -361,27 +362,62 @@ if(G3){
   const rows=[[14,1],[14,1],[13,1.08],[12,1.17],[9,1.5]];let y=12;rows.forEach(([n,s],ri)=>{const kw=(1000-(n-1)*8)/n;let x=12;for(let i=0;i<n;i++){let w=kw;if(ri===4&&i===4)w=kw*3.2;if(ri===4&&i>4&&x+w>1012)break;g.fillStyle='#2b3038';g.beginPath();g.roundRect?g.roundRect(x,y,w,62,8):g.rect(x,y,w,62);g.fill();g.fillStyle='#ffffff10';g.fillRect(x+4,y+4,w-8,4);x+=w+8}y+=72});
   const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
  function shine(m){m.castShadow=true;m.receiveShadow=true;return m}
- function screenMesh(w,h,src){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex(src),toneMapped:false}));return m}
- function laptop(a){const g=new T.Group(),W=3.3,D=2.25;
-  const base=shine(new T.Mesh(RB(W,.13,D,.06),metal(0x8e8b85)));base.position.y=.065;g.add(base);
-  const kb=new T.Mesh(new T.PlaneGeometry(2.95,1.08),new T.MeshStandardMaterial({map:kbTex,roughness:.8,metalness:.1}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.131,-.42);g.add(kb);
-  const tp=new T.Mesh(RB(1.05,.01,.66,.004),new T.MeshStandardMaterial({color:0xa9a7a2,metalness:.9,roughness:.18}));tp.position.set(0,.131,.6);g.add(tp);
-  const hinge=new T.Group();hinge.position.set(0,.13,-D/2+.04);g.add(hinge);
-  const lidH=2.1;const lid=shine(new T.Mesh(RB(W,lidH,.075,.04),metal(0x8e8b85)));lid.position.set(0,lidH/2,0);hinge.add(lid);
-  const bez=new T.Mesh(new T.PlaneGeometry(W-.08,lidH-.08),new T.MeshStandardMaterial({color:0x07090c,roughness:.25,metalness:.2}));bez.position.set(0,lidH/2,.039);hinge.add(bez);
-  const scr=screenMesh(3.06,1.9,a.D[0]);scr.position.set(0,lidH/2+.04,.041);hinge.add(scr);
-  const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-.039);logo.rotation.y=Math.PI;hinge.add(logo);
+ function rrGeo(w,h,r,ih=h){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.absarc(x,-y,r,-Math.PI/2,0);s.lineTo(w/2,y);s.absarc(x,y,r,0,Math.PI/2);s.lineTo(-x,h/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-y);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);
+  const g=new T.ShapeGeometry(s,6),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,(p.getY(i)+h/2)/ih);return g}
+ function screenMesh(geo,src){return new T.Mesh(geo,new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex(src),roughness:.07,metalness:0,envMapIntensity:.5,toneMapped:false}))}
+ const GLOSS_BLK=new T.MeshStandardMaterial({color:0x050608,roughness:.06,metalness:.1,envMapIntensity:.55});
+ const MATTE_BLK=new T.MeshStandardMaterial({color:0x0b0c0f,roughness:.7,metalness:.1});
+ const KEY_M=new T.MeshStandardMaterial({color:0x121418,roughness:.9,metalness:0,envMapIntensity:.04});
+ const dotTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');g.fillStyle='#000';for(let y=4;y<256;y+=8)for(let x=4+(y/8%2)*4;x<64;x+=8){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}const t=new T.CanvasTexture(c);return t})();
+ const blob=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(0,0,0,.75)');r.addColorStop(.55,'rgba(0,0,0,.35)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+ const fine=(()=>{const a=brush.clone(),b=brushR.clone();[a,b].forEach(t=>{t.repeat.set(5,5);t.needsUpdate=true});return c=>new T.MeshStandardMaterial({color:c,metalness:1,roughness:.32,roughnessMap:b,map:a,envMapIntensity:1})})();
+ const KEY_G=new T.RoundedBoxGeometry(1,1,1,2,.18);
+ function laptop(a){const g=new T.Group(),W=3.3,D=2.25,TOP=.13;
+  const base=shine(new T.Mesh(RB(W,TOP,D,.06),metal(0x8e8b85)));base.position.y=TOP/2;g.add(base);
+  const sh=new T.Mesh(new T.PlaneGeometry(W*1.35,D*1.5),new T.MeshBasicMaterial({map:blob,transparent:true,depthWrite:false,opacity:.8}));sh.rotation.x=-Math.PI/2;sh.position.set(0,.003,-.1);g.add(sh);
+  /* keyboard well + real keys (one instanced draw) */
+  const p=.19,KW=14.5*p,kz=-.4;const well=new T.Mesh(rrGeo(KW+.06,5.5*p+.08,.03),MATTE_BLK);well.rotation.x=-Math.PI/2;well.position.set(0,TOP+.001,kz);g.add(well);
+  const rows=[[.5,[1.5,...Array(13).fill(1)]],[1,[...Array(13).fill(1),1.5]],[1,[1.5,...Array(13).fill(1)]],[1,[1.8,...Array(11).fill(1),1.7]],[1,[2.3,...Array(10).fill(1),2.2]],[1,[1,1,1,1.25,5.5,1.25,1,1,1.5]]];
+  const keys=new T.InstancedMesh(KEY_G,KEY_M,rows.reduce((s,r)=>s+r[1].length,0));const m4=new T.Matrix4();let zi=kz-5.5*p/2,ki=0;
+  rows.forEach(([dz,ws])=>{let x=-KW/2;ws.forEach(w=>{m4.compose(new T.Vector3(x+w*p/2,TOP+.012,zi+dz*p/2),new T.Quaternion(),new T.Vector3(w*p-.032,.022,dz*p-.032));keys.setMatrixAt(ki++,m4);x+=w*p});zi+=dz*p});
+  keys.receiveShadow=true;g.add(keys);
+  [-1,1].forEach(sx=>{const sp=new T.Mesh(new T.PlaneGeometry(.16,5.5*p),new T.MeshBasicMaterial({map:dotTex,transparent:true,opacity:.55,depthWrite:false}));sp.rotation.x=-Math.PI/2;sp.position.set(sx*(KW/2+.2),TOP+.001,kz);g.add(sp)});
+  const tp=new T.Mesh(RB(1.3,.008,.8,.003),new T.MeshStandardMaterial({color:0x9c9a95,metalness:.85,roughness:.22}));tp.position.set(0,TOP,.62);g.add(tp);
+  const lip=new T.Mesh(new T.BoxGeometry(.55,.02,.02),MATTE_BLK);lip.position.set(0,TOP-.01,D/2-.005);g.add(lip);
+  [[-1,.25],[-1,.05]].forEach(([sx,z])=>{const port=new T.Mesh(RB(.012,.045,.12,.004),MATTE_BLK);port.position.set(sx*W/2,.06,z);g.add(port)});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const f=new T.Mesh(new T.CylinderGeometry(.1,.1,.012,20),MATTE_BLK);f.position.set(sx*(W/2-.3),-.004,sz*(D/2-.25));g.add(f)});
+  const hingeBar=new T.Mesh(new T.CylinderGeometry(.055,.055,W-.7,20),new T.MeshStandardMaterial({color:0x2a2b2e,metalness:.9,roughness:.35}));hingeBar.rotation.z=Math.PI/2;hingeBar.position.set(0,TOP+.005,-D/2+.04);g.add(hingeBar);
+  const hinge=new T.Group();hinge.position.set(0,TOP+.005,-D/2+.04);g.add(hinge);
+  const lidH=2.1,LT=.07;const lid=shine(new T.Mesh(RB(W,lidH,LT,.035),metal(0x8e8b85)));lid.position.set(0,lidH/2,0);hinge.add(lid);
+  const front=new T.Mesh(rrGeo(W-.03,lidH-.03,.06),GLOSS_BLK);front.position.set(0,lidH/2,LT/2+.0005);hinge.add(front);
+  const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0]);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
+  const notch=new T.Mesh(rrGeo(.34,.075,.03),GLOSS_BLK);notch.position.set(0,sy+shh/2-.03,LT/2+.0025);hinge.add(notch);
+  const camDot=new T.Mesh(new T.CircleGeometry(.014,16),new T.MeshStandardMaterial({color:0x101a2e,roughness:.05,metalness:.6}));camDot.position.set(0,sy+shh/2-.025,LT/2+.003);hinge.add(camDot);
+  const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-LT/2-.001);logo.rotation.y=Math.PI;hinge.add(logo);
   hinge.rotation.x=-.24;
   g.userData={scr,kind:'lap'};return g}
- const LENS_G=new T.CylinderGeometry(.065,.065,.04,24),LENS_M=new T.MeshStandardMaterial({color:0x0a0c10,metalness:.9,roughness:.1}),GLASS_M=new T.MeshStandardMaterial({color:0x050608,roughness:.08,metalness:.3});
- function phone(a,src){const g=new T.Group(),W=.98,H=2.05,Dp=.11;
-  const body=shine(new T.Mesh(RB(W,H,Dp,.12),metal(0x6f6d69)));g.add(body);
-  const glass=new T.Mesh(RB(W-.04,H-.04,.01,.1),GLASS_M);glass.position.z=Dp/2;g.add(glass);
-  const scr=screenMesh(W-.12,(W-.12)*844/390,src);scr.position.z=Dp/2+.007;g.add(scr);
-  const back=new T.Mesh(RB(W-.04,H-.04,.01,.1),new T.MeshStandardMaterial({color:new T.Color(a.c).lerp(new T.Color(0x8d8b86),.55),roughness:.45,metalness:.25}));back.position.z=-Dp/2;g.add(back);
-  const cam=shine(new T.Mesh(RB(.4,.4,.05,.08),metal(0x5f5d59)));cam.position.set(-.22,.72,-Dp/2-.03);g.add(cam);
-  [[-.31,.81],[-.13,.81],[-.31,.63]].forEach(([x,y])=>{const l=new T.Mesh(LENS_G,LENS_M);l.rotation.x=Math.PI/2;l.position.set(x,y,-Dp/2-.07);g.add(l)});
-  const lg=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));lg.position.set(0,-.15,-Dp/2-.006);lg.rotation.y=Math.PI;g.add(lg);
+ const RING_G=new T.CylinderGeometry(.088,.088,.035,32),LENS_G=new T.CylinderGeometry(.066,.066,.037,32),EYE_G=new T.CylinderGeometry(.028,.028,.038,20);
+ const RING_M=fine(0x6a6865),LENS_M=new T.MeshStandardMaterial({color:0x030405,roughness:.02,metalness:.6,envMapIntensity:1.4}),EYE_M=new T.MeshStandardMaterial({color:0x1a2340,roughness:.05,metalness:.8}),
+  FLASH_M=new T.MeshStandardMaterial({color:0xfff1cf,roughness:.35,emissive:0x33301f});
+ const SBAR=(()=>{const c=document.createElement('canvas');c.width=640;c.height=52;const g=c.getContext('2d');g.fillStyle='#16181c';g.font='600 30px -apple-system,system-ui,sans-serif';g.textBaseline='middle';g.fillText('9:41',58,27);
+  [0,1,2,3].forEach(i=>g.fillRect(470+i*11,34-i*6-6,7,i*6+6));g.lineWidth=2.5;g.strokeStyle='#16181c';g.beginPath();g.roundRect?g.roundRect(530,15,44,22,6):g.rect(530,15,44,22);g.stroke();g.fillRect(535,20,30,12);g.fillRect(577,22,3,8);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+ function phone(a,src){const g=new T.Group(),W=.98,H=2.05,Dp=.105,R=.15;
+  const body=shine(new T.Mesh(RB(W,H,Dp,R*.6),fine(0x7c7a76)));g.add(body);
+  const glass=new T.Mesh(RB(W-.022,H-.022,.012,R*.08+.004),GLOSS_BLK);glass.position.z=Dp/2-.002;g.add(glass);
+  const sw=W-.085,ih=sw*844/390,sh=ih+.11;const scr=screenMesh(rrGeo(sw,sh,.11,ih),src);scr.position.set(0,-.002,Dp/2+.0045);g.add(scr);
+  const sb=new T.Mesh(new T.PlaneGeometry(sw-.08,.07),new T.MeshBasicMaterial({map:SBAR,transparent:true,toneMapped:false,depthWrite:false}));sb.position.set(0,sh/2-.06,Dp/2+.005);g.add(sb);
+  const isl=new T.Mesh(rrGeo(.25,.072,.036),GLOSS_BLK);isl.position.set(0,sh/2-.058,Dp/2+.0055);g.add(isl);
+  const btn=(x,y,h)=>{const b=shine(new T.Mesh(RB(.026,h,.045,.012),fine(0x7c7a76)));b.position.set(x,y,0);g.add(b)};
+  btn(-W/2-.006,.62,.1);btn(-W/2-.006,.4,.2);btn(-W/2-.006,.15,.2);btn(W/2+.006,.4,.32);
+  const port=new T.Mesh(RB(.17,.014,.04,.006),MATTE_BLK);port.position.set(0,-H/2+.004,0);g.add(port);
+  [-1,1].forEach(sx=>{for(let i=0;i<5;i++){const h=new T.Mesh(new T.CylinderGeometry(.008,.008,.01,8),MATTE_BLK);h.position.set(sx*(.17+i*.035),-H/2+.002,0);g.add(h)}});
+  const bc=new T.Color(a.c).lerp(new T.Color(0x8d8b86),.55);
+  const back=new T.Mesh(RB(W-.022,H-.022,.012,R*.08+.004),new T.MeshStandardMaterial({color:bc,roughness:.42,metalness:.15}));back.position.z=-Dp/2+.002;g.add(back);
+  const plat=new T.Mesh(RB(.47,.47,.028,.11),new T.MeshStandardMaterial({color:bc.clone().multiplyScalar(.85),roughness:.12,metalness:.2}));plat.position.set(-.215,.745,-Dp/2-.01);g.add(plat);
+  const lz=-Dp/2-.028;[[-.32,.85],[-.32,.64],[-.11,.745]].forEach(([x,y])=>{[[RING_G,RING_M,0],[LENS_G,LENS_M,-.003],[EYE_G,EYE_M,-.004]].forEach(([G_,M_,dz])=>{const l=new T.Mesh(G_,M_);l.rotation.x=Math.PI/2;l.position.set(x,y,lz+dz);g.add(l)})});
+  const fl=new T.Mesh(new T.CylinderGeometry(.03,.03,.01,20),FLASH_M);fl.rotation.x=Math.PI/2;fl.position.set(-.11,.9,-Dp/2-.025);g.add(fl);
+  const lg=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));lg.position.set(0,-.15,-Dp/2-.0045);lg.rotation.y=Math.PI;g.add(lg);
   g.userData={scr,kind:'pho'};return g}
  const builds=new Map();
  function build(a){if(builds.has(a.id))return builds.get(a.id);const root=new T.Group();let L=null,P=null,fans=[];
@@ -409,7 +445,7 @@ if(G3){
  function attach(s,a){if(sec===s)return;sec=s;const o=build(a);if(cur)scene.remove(cur.root);cur=o;scene.add(o.root);s.querySelector('.orbit').appendChild(renderer.domElement);size();
   focus=a.solo?'solo':'all';const v=view[focus];camera.position.set(v.p[0]+(a.solo?0:3.5),v.p[1]+2,v.p[2]+3);controls.target.set(...v.t);goView(focus);if(a.solo){fanI=s._di||0;layFans()}
   if(!run){run=true;requestAnimationFrame(loop)}}
- function setScreen(o,which,src){const m=o[which]?.userData.scr;if(!m)return;m.material.map=tex(src);m.material.needsUpdate=true;if(!RM)m.scale.y=.02}
+ function setScreen(o,which,src){const m=o[which]?.userData.scr;if(!m)return;m.material.emissiveMap=tex(src);m.material.needsUpdate=true;if(!RM)m.scale.y=.02}
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;
  renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};controls.autoRotate=false;sec&&(sec._idle=performance.now())});
  renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>5||!cur)return;down=null;const b=renderer.domElement.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pt,camera);
