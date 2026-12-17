@@ -282,6 +282,8 @@ const host=u=>u.replace(/^https:\/\//,'').replace(/\/$/,'');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* in-page links scroll without putting #section in the address bar */
 document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const t=document.getElementById(l.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+/* on jiangxinlab.com the page lives at the root: drop /showcase/ from old links and bookmarks */
+if(/(^|\.)jiangxinlab\.com$|\.pages\.dev$/.test(location.hostname)&&location.pathname.startsWith('/showcase'))history.replaceState(null,'','/'+location.search+location.hash);
 if(location.hash){const id=decodeURIComponent(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);addEventListener('load',()=>document.getElementById(id)?.scrollIntoView())}
 const N=A.length;
 
