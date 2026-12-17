@@ -268,6 +268,7 @@ nav a::before{content:"";position:absolute;inset:-15px}
  <p>畫面為示範資料，實際功能以各作品網站為準</p>
  <p>聯絡：<a href="mailto:jiangxinwenguan@gmail.com">jiangxinwenguan@gmail.com</a></p>
  <p>© 2026 奇點書廊 · jiangxinlab.com</p>
+ <p id="vc" hidden></p>
 </footer>
 <button id="top" aria-label="回到頁首" title="回到頁首"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
@@ -583,6 +584,12 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();document.getElementById(ids[Math.max(0,cur-1)]).scrollIntoView({behavior:'smooth'})}
 });
 }
+</script>
+<script>
+(()=>{const el=document.getElementById('vc');if(!el)return;let seen=null;try{seen=localStorage.getItem('jx_seen')}catch(e){}
+const add=!seen&&!navigator.webdriver;
+fetch('/api/views',{method:add?'POST':'GET'}).then(r=>r.json()).then(d=>{if(typeof d.n!=='number')return;if(add)try{localStorage.setItem('jx_seen','1')}catch(e){}
+el.textContent='已有 '+d.n.toLocaleString('zh-TW')+' 人瀏覽';el.hidden=false}).catch(()=>{})})();
 </script>
 </body>
 </html>
