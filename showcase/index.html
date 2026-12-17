@@ -449,6 +449,12 @@ if(G3){
   if(!run){run=true;requestAnimationFrame(loop)}}
  function setScreen(o,which,src){const m=o[which]?.userData.scr;if(!m)return;m.material.emissiveMap=tex(src);m.material.needsUpdate=true;if(!RM)m.scale.y=.02}
  const ray=new T.Raycaster(),pt=new T.Vector2();let down=null;
+ /* only the central area rotates the devices; edges are left for scrolling/clicking */
+ const inCore=e=>{const b=renderer.domElement.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=(e.clientY-b.top)/b.height*2-1;return x*x+y*y<.62*.62};
+ addEventListener('pointerdown',e=>{if(e.target===renderer.domElement)controls.enabled=inCore(e)},true);
+ addEventListener('wheel',e=>{if(e.target===renderer.domElement)controls.enabled=inCore(e)},{capture:true,passive:true});
+ addEventListener('pointerup',()=>{controls.enabled=true},true);addEventListener('pointercancel',()=>{controls.enabled=true},true);
+ renderer.domElement.addEventListener('pointermove',e=>{if(!e.buttons)renderer.domElement.style.cursor=inCore(e)?'grab':'default'});
  renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};controls.autoRotate=false;sec&&(sec._idle=performance.now())});
  renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>5||!cur)return;down=null;const b=renderer.domElement.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pt,camera);
   if(cur.a.solo){sec._next?.();return}
