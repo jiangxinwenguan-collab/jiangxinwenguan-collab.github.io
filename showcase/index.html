@@ -357,7 +357,7 @@ if(G3){
   for(let i=0;i<5200;i++){const y=Math.random()*512,l=60+Math.random()*420,x=Math.random()*512,v=90+Math.random()*165|0;g.strokeStyle=`rgba(${v},${v},${v},${.25+Math.random()*.4})`;g.lineWidth=Math.random()<.85?.6:1.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+(Math.random()-.5)*.6);g.stroke()}
   const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,2);return t})();
  const brushR=brush.clone();brushR.needsUpdate=true;
- const MC=new Map();const metal=c=>{if(!MC.has(c))MC.set(c,new T.MeshStandardMaterial({color:c,metalness:1,roughness:.42,roughnessMap:brushR,map:brush,envMapIntensity:.95}));return MC.get(c)};
+ const MC=new Map();const metal=c=>{if(!MC.has(c))MC.set(c,new T.MeshStandardMaterial({color:c,metalness:1,roughness:.3,roughnessMap:brushR,map:brush,envMapIntensity:.8}));return MC.get(c)};
  const kbTex=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=380;const g=c.getContext('2d');g.fillStyle='#1b1e23';g.fillRect(0,0,1024,380);
   const rows=[[14,1],[14,1],[13,1.08],[12,1.17],[9,1.5]];let y=12;rows.forEach(([n,s],ri)=>{const kw=(1000-(n-1)*8)/n;let x=12;for(let i=0;i<n;i++){let w=kw;if(ri===4&&i===4)w=kw*3.2;if(ri===4&&i>4&&x+w>1012)break;g.fillStyle='#2b3038';g.beginPath();g.roundRect?g.roundRect(x,y,w,62,8):g.rect(x,y,w,62);g.fill();g.fillStyle='#ffffff10';g.fillRect(x+4,y+4,w-8,4);x+=w+8}y+=72});
   const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
@@ -366,8 +366,9 @@ if(G3){
  function slab(w,h,d,r,b){const g=new T.ExtrudeGeometry(rrShape(w-2*b,h-2*b,Math.max(.005,r-b)),{depth:Math.max(.001,d-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:14});g.translate(0,0,-(d-2*b)/2);g.computeVertexNormals();return g}
  function rrGeo(w,h,r,ih=h){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.absarc(x,-y,r,-Math.PI/2,0);s.lineTo(w/2,y);s.absarc(x,y,r,0,Math.PI/2);s.lineTo(-x,h/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-y);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);
   const g=new T.ShapeGeometry(s,6),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,(p.getY(i)+h/2)/ih);return g}
- function screenMesh(geo,src){return new T.Mesh(geo,new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex(src),roughness:.07,metalness:0,envMapIntensity:.5,toneMapped:false}))}
+ function screenMesh(geo,src,env=.5,ro=.07){return new T.Mesh(geo,new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex(src),roughness:ro,metalness:0,envMapIntensity:env,toneMapped:false}))}
  const GLOSS_BLK=new T.MeshStandardMaterial({color:0x050608,roughness:.06,metalness:.1,envMapIntensity:.55});
+ const LAP_BLK=new T.MeshStandardMaterial({color:0x050608,roughness:.03,metalness:.1,envMapIntensity:.22});
  const MATTE_BLK=new T.MeshStandardMaterial({color:0x0b0c0f,roughness:.7,metalness:.1});
  const KEY_M=new T.MeshStandardMaterial({color:0x121418,roughness:.9,metalness:0,envMapIntensity:.04});
  const dotTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');g.fillStyle='#000';for(let y=4;y<256;y+=8)for(let x=4+(y/8%2)*4;x<64;x+=8){g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}const t=new T.CanvasTexture(c);return t})();
@@ -391,8 +392,8 @@ if(G3){
   const hingeBar=new T.Mesh(new T.CylinderGeometry(.055,.055,W-.7,20),new T.MeshStandardMaterial({color:0x2a2b2e,metalness:.9,roughness:.35}));hingeBar.rotation.z=Math.PI/2;hingeBar.position.set(0,TOP+.005,-D/2+.04);g.add(hingeBar);
   const hinge=new T.Group();hinge.position.set(0,TOP+.005,-D/2+.04);g.add(hinge);
   const lidH=2.1,LT=.07;const lid=shine(new T.Mesh(RB(W,lidH,LT,.035),metal(0x8e8b85)));lid.position.set(0,lidH/2,0);hinge.add(lid);
-  const front=new T.Mesh(rrGeo(W-.03,lidH-.03,.06),GLOSS_BLK);front.position.set(0,lidH/2,LT/2+.0005);hinge.add(front);
-  const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0]);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
+  const front=new T.Mesh(rrGeo(W-.03,lidH-.03,.06),LAP_BLK);front.position.set(0,lidH/2,LT/2+.0005);hinge.add(front);
+  const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0],.12,.03);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
   const notch=new T.Mesh(rrGeo(.34,.075,.03),GLOSS_BLK);notch.position.set(0,sy+shh/2-.03,LT/2+.0025);hinge.add(notch);
   const camDot=new T.Mesh(new T.CircleGeometry(.014,16),new T.MeshStandardMaterial({color:0x101a2e,roughness:.05,metalness:.6}));camDot.position.set(0,sy+shh/2-.025,LT/2+.003);hinge.add(camDot);
   const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-LT/2-.001);logo.rotation.y=Math.PI;hinge.add(logo);
