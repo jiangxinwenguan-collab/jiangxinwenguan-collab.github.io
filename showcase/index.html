@@ -5,7 +5,7 @@
 <base href="/showcase/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奇點書廊｜Singularity Gallery</title>
-<meta name="description" content="七個已上線的網頁作品：匠心文管、同桌、精打細算、益智合輯、MarkPilot 行銷領航、配線配電工作台、匠心 ERP。">
+<meta name="description" content="七個已上線的網頁作品：匠心 ERP、匠心文管、同桌、益智合輯、MarkPilot 行銷領航、配線配電工作台、生活小幫手。">
 <meta property="og:title" content="奇點書廊｜Singularity Gallery">
 <meta property="og:site_name" content="奇點書廊">
 <meta property="og:image" content="https://jiangxinlab.com/showcase/img/brand/og-1200.png">
@@ -251,9 +251,9 @@ nav a::before{content:"";position:absolute;inset:-15px}
   <a class="brand" href="#hero" id="brand" aria-label="奇點書廊 SINGULARITY GALLERY"></a>
   <h1><em>奇點書廊</em></h1>
   <p class="tag">從一個念頭開始<br>下一格_留給下一個點子</p>
-  <p class="lead">從工程文書、聚會官網、生活工具、益智遊戲、行銷平台、配線考試練習到工程 ERP，七個都已經上線，點開就能用。</p>
+  <p class="lead">從工程 ERP、工程文書、聚會官網、益智遊戲、行銷平台、配線考試練習到生活工具，七個都已經上線，點開就能用。</p>
   <div class="stats" id="stats"></div>
-  <div class="ctl" style="justify-content:start"><a class="btn mag" href="#jiangxin-wenguan" style="--ac:#8ab4ff">開始看作品 ↓</a><a class="btn ghost" href="#wall">七個一次看</a></div>
+  <div class="ctl" style="justify-content:start"><a class="btn mag" href="#erp" style="--ac:#8ab4ff">開始看作品 ↓</a><a class="btn ghost" href="#wall">七個一次看</a></div>
  </div>
  <div class="hr">
   <div class="stage" id="stage"><div class="ring" id="ring"></div><div class="floor"></div></div>
@@ -286,13 +286,13 @@ nav a::before{content:"";position:absolute;inset:-15px}
 {
 const r=(p,n)=>Array.from({length:n},(_,i)=>`${p}${i+1}`);
 const A=[
+ {id:'erp',n:'匠心 ERP',en:'工程管理系統',u:'https://erp.jiangxinlab.com',c:'#5b9bef',t:'工地在 LINE 回報，帳自動做好',s:'水電裝修與土木包工的工程管理系統',d:r('d',9),m:r('m',12),f:['LINE 群組回報自動變成施工日報、請購與缺失，照片依工地歸檔','報價、合約、預算、分包、估驗請款一路連動，專案成本即時看','總帳、票據、銀行對帳、營業稅 401 彙總與四大財務報表','GPS 打卡、請假加班、薪資勞健保，人工成本自動分攤到專案']},
  {id:'jiangxin-wenguan',n:'匠心文管',en:'ProBuild Docs',u:'https://wenguan.jiangxinlab.com',th:'https://www.threads.com/@jiangxinwenguan',c:'#86b086',t:'你專心施工，文書交給我們',s:'營造業的工程文書代辦平台',d:r('d',9),m:r('m',12),f:['上傳契約，自動整理出要交的文件和期限','施工計畫、品管、職安、施工日誌專人製作與審核','3D 結構算量：示範建物可以直接拖曳操作','全台招標中工程、機關決標統計、公標案新手測驗']},
  {id:'same-table',n:'同桌',en:'Same Table',u:'https://tongzhuo.jiangxinlab.com',c:'#d27d55',t:'台南 AI 實作小聚',s:'帶作品來互相看的實作者聚會',d:r('d',9),m:r('m',12),f:['條件只有一個：你要有作品','點一張空椅子坐下就能報名，倒數計時','歷屆桌子、作品牆、便條牆，卡過的題一起解','同桌盃：當場做，當場比']},
- {id:'tw-life-tools',n:'精打細算',en:'台灣生活工具',u:'https://life.jiangxinlab.com/',c:'#f4d03f',t:'台灣生活查詢，一個 App 全包',s:'生活查詢與記帳工具',d:[],m:['tw-home','tw-holidays','tw-flights','tw-money','tw-leave','tw-fares','tw-events','tw-kids','tw-trip','tw-electricity','tw-exchange','tw-oil','tw-salary','tw-eat'],solo:1,f:['首頁就看到下個連假倒數、機票促銷、匯率','行事曆加待辦，連假與請假建議','記帳三秒一筆，預算進度一眼看','全台藝文活動地圖，每天自動更新','電費、油價、匯率、薪資試算，14 個頁面一次看']},
  {id:'puzzle-box',n:'益智合輯',en:'星軌奇工坊',u:'https://puzzle.jiangxinlab.com/',c:'#e3b0ff',t:'38 款益智小遊戲',s:'可以一直玩下去的益智遊戲合集',d:r('d',7),m:r('m',12),f:['數獨、接水管、推箱子、倒水分色、六角疊色、停車場脫困⋯','四大館：星象測繪館、煉金萃取室、精密發條局、魔導沙盤殿','每日挑戰、星軌跑圖、限時衝刺','闖關累積星星，一路升級']},
  {id:'markpilot',n:'MarkPilot 行銷領航',en:'MarkPilot',u:'https://markpilot.jiangxinlab.com',c:'#ff6a45',t:'毛片傳上來，開工後 20 分鐘拿到成片',s:'給中小企業的行銷製作平台',d:r('d',9),m:r('m',12),f:['短影音、圖文、策略、SEO、品牌、顧客經營，共 57 項','免費工具：網站 SEO 健檢、短影音開場白、行銷預算試算','請人、外包、代操的行情一次比','餐飲、美業、診所、補教等產業專屬方案']},
  {id:'wiring',n:'配線配電工作台',en:'考試練習',u:'https://wiring.jiangxinlab.com',c:'#4aa3ff',t:'室內配線，一句話生成線路圖',s:'技術士考試與配線練習工具',d:r('d',9),m:r('m',12),f:['用一段話描述需求，自動解析並生成線路圖','送電模擬：接錯會短路、跳脫、燒線','術科官方試題模擬、故障檢修、三用電表','學科題庫、親子學習 14 關、法規資料']},
- {id:'erp',n:'匠心 ERP',en:'工程管理系統',u:'https://erp.jiangxinlab.com',c:'#5b9bef',t:'工地在 LINE 回報，帳自動做好',s:'水電裝修與土木包工的工程管理系統',d:r('d',9),m:r('m',12),f:['LINE 群組回報自動變成施工日報、請購與缺失，照片依工地歸檔','報價、合約、預算、分包、估驗請款一路連動，專案成本即時看','總帳、票據、銀行對帳、營業稅 401 彙總與四大財務報表','GPS 打卡、請假加班、薪資勞健保，人工成本自動分攤到專案']}
+ {id:'tw-life-tools',n:'生活小幫手',en:'台灣生活工具',u:'https://life.jiangxinlab.com/',c:'#f4d03f',t:'台灣生活查詢，一個 App 全包',s:'生活查詢與記帳工具',d:[],m:['tw-home','tw-holidays','tw-flights','tw-money','tw-leave','tw-fares','tw-events','tw-kids','tw-trip','tw-electricity','tw-exchange','tw-oil','tw-salary','tw-eat'],solo:1,f:['首頁就看到下個連假倒數、機票促銷、匯率','行事曆加待辦，連假與請假建議','記帳三秒一筆，預算進度一眼看','全台藝文活動地圖，每天自動更新','電費、油價、匯率、薪資試算，14 個頁面一次看']}
 ];
 A.forEach(a=>{a.D=a.d.map(x=>`img/${a.id}-${x}.webp`);a.M=a.m.map(x=>x.startsWith('tw-')?`img/${x}.webp`:`img/${a.id}-${x}.webp`);a.cover=a.D[0]||a.M[0]});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
