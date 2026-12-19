@@ -327,7 +327,7 @@ $('#stats').innerHTML=ST.map(([v,l,c])=>`<div class="stat" style="--c:${c}"><b d
 const count=()=>$$('.stat b').forEach(b=>{const v=+b.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(v*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
 /* ---------- hero ring ---------- */
-$('#ring').innerHTML=A.map((a,i)=>`<div class="card" tabindex="0" role="link" data-i="${i}" style="--c:${a.c}" aria-label="${esc(a.n)}"><div class="cf"><div class="shot" style="background-image:url(${tn(a.cover)})"></div><div class="meta"><img src="img/${a.id}-logo.png" alt=""><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div></div><div class="cb"><img src="img/${a.id}-logo.png" alt=""></div></div>`).join('');
+$('#ring').innerHTML=A.map((a,i)=>`<div class="card" tabindex="0" role="link" data-i="${i}" style="--c:${a.c}" aria-label="${esc(a.n)}"><div class="cf"><div class="shot" style="background-image:url(${tn(a.cover)})"></div><div class="meta"><img src="img/${a.id}-logo.png?v=2" alt=""><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div></div><div class="cb"><img src="img/${a.id}-logo.png?v=2" alt=""></div></div>`).join('');
 const ring=$('#ring'),cards=$$('.card');
 let rot=0,vel=0,drag=null,moved=0,last=performance.now();
 let RR=0;const R=()=>RR;
@@ -354,7 +354,7 @@ function go(i){document.getElementById(A[i].id).scrollIntoView({behavior:RM?'aut
 /* ---------- app sections ---------- */
 $('#apps').innerHTML=A.map((a,i)=>`<section class="app${i%2?' rev':''}" id="${a.id}" style="--ac:${a.c}">
  <div class="info">
-  <div class="head"><div class="coin" tabindex="0" role="button" aria-label="翻轉 LOGO"><img src="img/${a.id}-logo.png" alt="${esc(a.n)} LOGO"><i>↗</i></div><div><h2${a.n.length>6?' class="long"':''}>${esc(a.n)}</h2><div class="en">${esc(a.en)}</div></div></div>
+  <div class="head"><div class="coin" tabindex="0" role="button" aria-label="翻轉 LOGO"><img src="img/${a.id}-logo.png?v=2" alt="${esc(a.n)} LOGO"><i>↗</i></div><div><h2${a.n.length>6?' class="long"':''}>${esc(a.n)}</h2><div class="en">${esc(a.en)}</div></div></div>
   <div class="tag">${esc(a.t)}</div>
   <ul class="feats">${a.f.map((x,j)=>`<li style="transition-delay:${.15+j*.12}s">${esc(x)}</li>`).join('')}</ul>
   <div class="links"><a class="btn mag" href="${a.u}" target="_blank" rel="noopener">打開網站 ↗</a>${a.th?`<a class="btn mag" href="${a.th}" target="_blank" rel="noopener">Threads @jiangxinwenguan ↗</a>`:''}<span class="url">${esc(host(a.u))}</span></div>
@@ -367,7 +367,7 @@ $('#apps').innerHTML=A.map((a,i)=>`<section class="app${i%2?' rev':''}" id="${a.
  </div>
 </section>`).join('');
 
-$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a><button class="share" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>分享・複製網址</span></button></div><button class="share mini" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></div>`).join('');
+$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png?v=2" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a><button class="share" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>分享・複製網址</span></button></div><button class="share mini" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></div>`).join('');
 const secs=[{id:'hero',n:'首頁',c:'#fff'},...A,{id:'wall',n:'全部作品',c:'#fff'}];
 $('#nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-n="${esc(s.n)}" style="--c:${s.c}" aria-label="${esc(s.n)}"></a>`).join('');
 
@@ -436,7 +436,7 @@ if(G3){
   const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0],.12,.03);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
   const notch=new T.Mesh(rrGeo(.34,.075,.03),GLOSS_BLK);notch.position.set(0,sy+shh/2-.03,LT/2+.0025);hinge.add(notch);
   const camDot=new T.Mesh(new T.CircleGeometry(.014,16),new T.MeshStandardMaterial({color:0x101a2e,roughness:.05,metalness:.6}));camDot.position.set(0,sy+shh/2-.025,LT/2+.003);hinge.add(camDot);
-  const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-LT/2-.001);logo.rotation.y=Math.PI;hinge.add(logo);
+  const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png?v=2`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-LT/2-.001);logo.rotation.y=Math.PI;hinge.add(logo);
   hinge.rotation.x=-.24;
   g.userData={scr,kind:'lap'};return g}
  const RING_G=new T.CylinderGeometry(.088,.088,.035,32),LENS_G=new T.CylinderGeometry(.066,.066,.037,32),EYE_G=new T.CylinderGeometry(.028,.028,.038,20);
@@ -460,7 +460,7 @@ if(G3){
   const plat=new T.Mesh(slab(.47,.47,.028,.11,.01),new T.MeshStandardMaterial({color:bc.clone().multiplyScalar(.85),roughness:.12,metalness:.2}));plat.position.set(-.215,.745,-Dp/2-.01);g.add(plat);
   const lz=-Dp/2-.028;[[-.32,.85],[-.32,.64],[-.11,.745]].forEach(([x,y])=>{[[RING_G,RING_M,0],[LENS_G,LENS_M,-.003],[EYE_G,EYE_M,-.004]].forEach(([G_,M_,dz])=>{const l=new T.Mesh(G_,M_);l.rotation.x=Math.PI/2;l.position.set(x,y,lz+dz);g.add(l)})});
   const fl=new T.Mesh(new T.CylinderGeometry(.03,.03,.01,20),FLASH_M);fl.rotation.x=Math.PI/2;fl.position.set(-.11,.9,-Dp/2-.025);g.add(fl);
-  const lg=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png`),transparent:true,toneMapped:false}));lg.position.set(0,-.15,-Dp/2-.0045);lg.rotation.y=Math.PI;g.add(lg);
+  const lg=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png?v=2`),transparent:true,toneMapped:false}));lg.position.set(0,-.15,-Dp/2-.0045);lg.rotation.y=Math.PI;g.add(lg);
   g.userData={scr,kind:'pho'};return g}
  const builds=new Map();
  function build(a){if(builds.has(a.id))return builds.get(a.id);const root=new T.Group();let L=null,P=null,fans=[];
