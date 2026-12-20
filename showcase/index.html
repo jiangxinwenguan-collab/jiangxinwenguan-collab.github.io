@@ -322,7 +322,7 @@ $('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><
 const pool=A.flatMap(a=>a.D.length?a.D:a.M);
 $('#plane').innerHTML=Array.from({length:6},(_,c)=>{const items=Array.from({length:6},(_,k)=>pool[(c*5+k*7)%pool.length]);return `<div class="col">${[...items,...items].map(s=>`<img src="${tn(s)}" alt="" decoding="async">`).join('')}</div>`}).join('');
 $('#hero').addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#plane').style.setProperty('--px',`${x*8}deg`);$('#plane').style.setProperty('--py',`${-y*8}deg`)});
-const ST=[[6,'個已上線作品','#8ab4ff'],[38,'款益智小遊戲','#e3b0ff'],[57,'項行銷製作服務','#ff6a45'],[16,'個工種的公標案測驗','#86b086']];
+const ST=[[A.length,'個已上線作品','#8ab4ff'],[38,'款益智小遊戲','#e3b0ff'],[57,'項行銷製作服務','#ff6a45'],[16,'個工種的公標案測驗','#86b086']];
 $('#stats').innerHTML=ST.map(([v,l,c])=>`<div class="stat" style="--c:${c}"><b data-v="${v}">0</b><span>${l}</span></div>`).join('');
 const count=()=>$$('.stat b').forEach(b=>{const v=+b.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(v*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
