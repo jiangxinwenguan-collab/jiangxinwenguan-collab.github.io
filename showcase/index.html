@@ -174,11 +174,13 @@ img{user-select:none;-webkit-user-drag:none}
 /* ===== all-in-one wall ===== */
 #wall{padding:clamp(28px,5vw,72px) clamp(18px,4.5vw,64px);display:grid;align-content:center;gap:28px;background:radial-gradient(90% 60% at 50% 0%,#1d2738,var(--bg))}
 #wall h2{font-size:clamp(30px,4.4vw,50px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1200px}
-.flip{height:260px;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.9,.2,1);cursor:pointer}
-.flip.f{transform:rotateY(180deg)}
-@media(hover:hover){.flip:hover{transform:rotateY(180deg)}}
-.flip>div{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;border:1px solid var(--line);overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* .flip is a fixed hit area; only .fi turns, so the pointer never falls off a card that is edge-on */
+.flip{height:260px;position:relative;perspective:1200px;cursor:pointer;contain:layout style}
+.fi{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.flip.f .fi{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .fi,.flip:focus-visible .fi{transform:rotateY(180deg)}.flip:hover{z-index:1}.fi{pointer-events:none}.flip:hover .bk :is(a,.share),.flip:focus-within .bk :is(a,.share){pointer-events:auto}}
+.fi>div{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;border:1px solid var(--line);overflow:hidden}
 .flip .fr{background:#10151c center top/cover;display:grid;align-content:end;padding:18px}
 .flip .fr::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0e13 30%,#0b0e1360)}
 .flip .fr>*{position:relative}
@@ -368,7 +370,7 @@ $('#apps').innerHTML=A.map((a,i)=>`<section class="app${i%2?' rev':''}" id="${a.
  </div>
 </section>`).join('');
 
-$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png?v=2" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a><button class="share" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>分享・複製網址</span></button></div><button class="share mini" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></div>`).join('');
+$('#grid').innerHTML=A.map(a=>`<div class="flip" tabindex="0" style="--c:${a.c}"><div class="fi"><div class="fr" style="background-image:url(${tn(a.cover)})"><div><img src="img/${a.id}-logo.png?v=2" alt=""><span><b style="font-size:19px">${esc(a.n)}</b><br><small style="color:var(--mute)">${esc(a.t)}</small></span></div></div><div class="bk"><b style="font-size:20px">${esc(a.n)}</b><span>${esc(a.s)}</span><a href="${a.u}" target="_blank" rel="noopener">${esc(host(a.u))} ↗</a><button class="share" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>分享・複製網址</span></button></div><button class="share mini" type="button" data-u="${a.u}" aria-label="複製 ${esc(a.n)} 網址"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button></div></div>`).join('');
 const secs=[{id:'hero',n:'首頁',c:'#fff'},...A,{id:'wall',n:'全部作品',c:'#fff'}];
 $('#nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-n="${esc(s.n)}" style="--c:${s.c}" aria-label="${esc(s.n)}"></a>`).join('');
 
@@ -469,7 +471,7 @@ if(G3){
   else{L=laptop(a);L.position.set(-.55,0,0);root.add(L);P=phone(a,a.M[0]);P.position.set(1.95,1.12,.65);P.rotation.set(-.08,-.42,0);root.add(P)}
   if(!a.solo)root.position.x=.3;const o={root,L,P,fans,a};builds.set(a.id,o);return o}
  const appVis=new Set();
- new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?appVis.add(e.target):appVis.delete(e.target));if(appVis.size&&!run&&cur){run=true;requestAnimationFrame(loop)}},{threshold:0}).observe(document.getElementById('apps'));
+ new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?appVis.add(e.target):appVis.delete(e.target));if(appVis.size&&!run&&cur){run=true;requestAnimationFrame(loop)}},{threshold:.15}).observe(renderer.domElement);
  let cur=null,sec=null,run=false,t0=performance.now(),focus='all',fanI=0;
  const view={all:{p:[.5,2.05,6.5],t:[.45,1.0,0]},lap:{p:[-.25,1.55,3.0],t:[-.25,1.2,-.6]},pho:{p:[2.8,1.25,2.3],t:[2.25,1.12,.65]},solo:{p:[0,2.1,6.2],t:[0,1.45,0]}};
  let tw=null;
@@ -524,7 +526,7 @@ $$('.app').forEach(s=>{const a=A.find(x=>x.id===s.id),orbit=s.querySelector('.or
   if(k==='spin')E?.spin();
   if(k==='reset')E?.reset();
   if(k==='play'){play=!play;b.textContent=`自動播放：${play?'開':'關'}`;b.setAttribute('aria-pressed',play)}}));
- s._auto=()=>{if(play&&s.classList.contains('on')&&performance.now()-s._idle>5000)show(di+1)};
+ s._auto=()=>{if(play&&s.classList.contains('on')&&performance.now()-s._idle>5000){const b=s.getBoundingClientRect();if(b.bottom>innerHeight*.4&&b.top<innerHeight*.6)show(di+1)}};
  const coin=s.querySelector('.coin');const cs=()=>{coin.classList.remove('spin');void coin.offsetWidth;coin.classList.add('spin')};
  coin.addEventListener('click',cs);coin.addEventListener('keydown',e=>{if(e.key==='Enter')cs()});
  s._coin=cs;
@@ -575,7 +577,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target;
 $$('section').forEach(s=>io.observe(s));
 
 /* flip cards */
-$$('.flip').forEach(f=>{f.addEventListener('click',e=>{if(e.target.closest('a,.share'))return;f.classList.toggle('f')});f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('f')})});
+$$('.flip').forEach(f=>{f.addEventListener('click',e=>{if(e.target.closest('a,.share'))return;if(!matchMedia('(hover:hover)').matches)f.classList.toggle('f')});f.addEventListener('keydown',e=>{if(e.key==='Enter')f.classList.toggle('f')})});
 
 /* magnetic buttons */
 $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{if(RM)return;const q=b.getBoundingClientRect();b.style.setProperty('--mx',`${(e.clientX-q.left-q.width/2)*.25}px`);b.style.setProperty('--my',`${(e.clientY-q.top-q.height/2)*.35}px`)});b.addEventListener('pointerleave',()=>{b.style.removeProperty('--mx');b.style.removeProperty('--my')})});
