@@ -291,7 +291,7 @@ const A=[
  {id:'erp',n:'匠心 ERP',en:'工程管理系統',u:'https://erp.jiangxinlab.com',c:'#5b9bef',t:'工地在 LINE 回報，帳自動做好',s:'水電裝修與土木包工的工程管理系統',d:r('d',9),m:r('m',12),f:['LINE 群組回報自動變成施工日報、請購與缺失，照片依工地歸檔','報價、合約、預算、分包、估驗請款一路連動，專案成本即時看','總帳、票據、銀行對帳、營業稅 401 彙總與四大財務報表','GPS 打卡、請假加班、薪資勞健保，人工成本自動分攤到專案']},
  {id:'jiangxin-wenguan',n:'匠心文管',en:'ProBuild Docs',u:'https://wenguan.jiangxinlab.com',th:'https://www.threads.com/@jiangxinwenguan',c:'#86b086',t:'你專心施工，文書交給我們',s:'營造業的工程文書代辦平台',d:r('d',9),m:r('m',12),f:['上傳契約，自動整理出要交的文件和期限','施工計畫、品管、職安、施工日誌專人製作與審核','3D 結構算量：示範建物可以直接拖曳操作','全台招標中工程、機關決標統計、公標案新手測驗']},
  {id:'same-table',n:'同桌',en:'Same Table',u:'https://tongzhuo.jiangxinlab.com',c:'#d27d55',t:'台南 AI 實作小聚',s:'帶作品來互相看的實作者聚會',d:r('d',9),m:r('m',12),f:['條件只有一個：你要有作品','點一張空椅子坐下就能報名，倒數計時','歷屆桌子、作品牆、便條牆，卡過的題一起解','同桌盃：當場做，當場比']},
- {id:'puzzle-box',n:'益智合輯',en:'星軌奇工坊',u:'https://puzzle.jiangxinlab.com/',c:'#e3b0ff',t:'38 款益智小遊戲',s:'可以一直玩下去的益智遊戲合集',d:r('d',7),m:r('m',12),f:['數獨、接水管、推箱子、倒水分色、六角疊色、停車場脫困⋯','四大館：星象測繪館、煉金萃取室、精密發條局、魔導沙盤殿','每日挑戰、星軌跑圖、限時衝刺','闖關累積星星，一路升級']},
+ {id:'puzzle-box',n:'益智合輯',en:'星軌奇工坊',u:'https://puzzle.jiangxinlab.com/',c:'#e3b0ff',t:'103 款益智小遊戲',s:'可以一直玩下去的益智遊戲合集',d:r('2d',9),m:r('2m',12),f:['四大館 103 款：數獨、倒水分色、拆螺絲、撞球、大老二、塔防⋯','闖關遊戲每款 500 關，難度一路往上','捏自己的角色，近 600 種造型，升級和收藏慢慢解鎖','全球週榜、月榜、總榜，星蛇還能開房 2 到 8 人對戰']},
  {id:'markpilot',n:'MarkPilot 行銷領航',en:'MarkPilot',u:'https://markpilot.jiangxinlab.com',c:'#ff6a45',t:'毛片傳上來，開工後 20 分鐘拿到成片',s:'給中小企業的行銷製作平台',d:r('d',9),m:r('m',12),f:['短影音、圖文、策略、SEO、品牌、顧客經營，共 57 項','免費工具：網站 SEO 健檢、短影音開場白、行銷預算試算','請人、外包、代操的行情一次比','餐飲、美業、診所、補教等產業專屬方案']},
  {id:'wiring',n:'配線配電工作台',en:'考試練習',u:'https://wiring.jiangxinlab.com',c:'#4aa3ff',t:'室內配線，一句話生成線路圖',s:'技術士考試與配線練習工具',d:r('d',9),m:r('m',12),f:['用一段話描述需求，自動解析並生成線路圖','送電模擬：接錯會短路、跳脫、燒線','術科官方試題模擬、故障檢修、三用電表','學科題庫、親子學習 14 關、法規資料']},
  {id:'riji',n:'日跡',en:'工作儀表板',u:'https://pw.jiangxinlab.com',c:'#19b8a6',t:'記下每天的工作，看見時間去了哪裡',s:'個人工作紀錄與工時分析',d:r('d',9),m:r('m',12),f:['打一行字就自動分欄，也能計時，或匯入 Excel、CSV 舊日誌','時間織圖、環圈圖、關聯流向，日週月季年都能看','自動抓出一直返工和計畫外的事，算出能拿回多少時間','日報、週報、月報自動寫好，複製就能交']},
@@ -326,7 +326,7 @@ $('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><
 const pool=A.flatMap(a=>a.D.length?a.D:a.M);
 $('#plane').innerHTML=Array.from({length:6},(_,c)=>{const items=Array.from({length:6},(_,k)=>pool[(c*5+k*7)%pool.length]);return `<div class="col">${[...items,...items].map(s=>`<img src="${tn(s)}" alt="" decoding="async">`).join('')}</div>`}).join('');
 $('#hero').addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#plane').style.setProperty('--px',`${x*8}deg`);$('#plane').style.setProperty('--py',`${-y*8}deg`)});
-const ST=[[A.length,'個已上線作品','#8ab4ff'],[38,'款益智小遊戲','#e3b0ff'],[57,'項行銷製作服務','#ff6a45'],[16,'個工種的公標案測驗','#86b086']];
+const ST=[[A.length,'個已上線作品','#8ab4ff'],[103,'款益智小遊戲','#e3b0ff'],[57,'項行銷製作服務','#ff6a45'],[16,'個工種的公標案測驗','#86b086']];
 $('#stats').innerHTML=ST.map(([v,l,c])=>`<div class="stat" style="--c:${c}"><b data-v="${v}">0</b><span>${l}</span></div>`).join('');
 const count=()=>$$('.stat b').forEach(b=>{const v=+b.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(v*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
