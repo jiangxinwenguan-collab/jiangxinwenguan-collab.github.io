@@ -17,11 +17,11 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="奇點書廊｜Singularity Gallery">
-<meta name="twitter:description" content="九個已上線的網頁作品，點開就能用。">
+<meta name="twitter:description" content="九個已上線的網頁作品：工程管理、工作工具與生活娛樂。">
 <meta name="twitter:image" content="https://jiangxinlab.com/showcase/img/brand/og-1200.png">
 <link rel="canonical" href="https://jiangxinlab.com/">
 <meta property="og:url" content="https://jiangxinlab.com/">
-<meta property="og:description" content="九個已上線的網頁作品，點開就能用。">
+<meta property="og:description" content="九個已上線的網頁作品：工程管理、工作工具與生活娛樂。">
 <meta property="og:type" content="website">
 <link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
@@ -68,12 +68,13 @@ img{user-select:none;-webkit-user-drag:none}
 #hero h1{font-size:clamp(40px,6.4vw,88px);letter-spacing:.01em}
 #hero h1 em{font-style:normal;background:linear-gradient(90deg,#86b086,#4aa3ff,#e3b0ff,#ff6a45,#f4d03f,#d27d55);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 8s linear infinite}
 @keyframes sh{to{background-position:200% 0}}
-.lead{font-size:clamp(17px,1.6vw,20px);color:#c9d1dc;max-width:32em;margin:0}
+.lead{line-height:1.75;font-size:clamp(16px,1.5vw,19px);color:#c9d1dc;max-width:32em;margin:0}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;perspective:600px}
 .stat{padding:14px 16px;border-radius:16px;background:#ffffff0e;border:1px solid var(--line);transition:transform .3s;transform-style:preserve-3d}
 .stat:hover{transform:rotateX(12deg) rotateY(-10deg) translateZ(20px)}
-.stat b{display:block;font:800 clamp(28px,3vw,40px)/1 Inter;color:var(--c)}
-.stat span{color:var(--mute);font-size:14px}
+.stat p{margin:0;color:var(--c);font-weight:700;font-size:16px}.stat strong{display:block;margin-top:4px;font-size:15px;line-height:1.45;font-weight:600;color:var(--ink)}
+.stat b{font:800 clamp(28px,3vw,40px)/1 Inter;color:var(--c)}
+.stat span{color:var(--mute);font-size:13.5px}
 .hr{position:relative;z-index:2;display:grid;gap:14px;justify-items:center}
 .stage{perspective:1300px;width:100%;height:clamp(380px,62vh,620px);display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
 .stage:active{cursor:grabbing}
@@ -253,7 +254,7 @@ nav a::before{content:"";position:absolute;inset:-15px}
   <a class="brand" href="#hero" id="brand" aria-label="奇點書廊 SINGULARITY GALLERY"></a>
   <h1><em>奇點書廊</em></h1>
   <p class="tag">從一個念頭開始<br>下一格_留給下一個點子</p>
-  <p class="lead">從工程 ERP、工程文書、聚會官網、益智遊戲、行銷平台、配線考試練習、工作日誌、資安授權到生活工具，九個都已經上線，點開就能用。</p>
+  <p class="lead">我做的九個網站，全部已經上線。<br>工程：匠心 ERP、匠心文管、工程學科管家<br>工作：MarkPilot 行銷領航、日跡、授權測試工具<br>生活：同桌、益智合輯、生活小幫手</p>
   <div class="stats" id="stats"></div>
   <div class="ctl" style="justify-content:start"><a class="btn mag" href="#erp" style="--ac:#8ab4ff">開始看作品 ↓</a><a class="btn ghost" href="#wall">九個一次看</a></div>
  </div>
@@ -326,8 +327,8 @@ $('#brand').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg><
 const pool=A.flatMap(a=>a.D.length?a.D:a.M);
 $('#plane').innerHTML=Array.from({length:6},(_,c)=>{const items=Array.from({length:6},(_,k)=>pool[(c*5+k*7)%pool.length]);return `<div class="col">${[...items,...items].map(s=>`<img src="${tn(s)}" alt="" decoding="async">`).join('')}</div>`}).join('');
 $('#hero').addEventListener('pointermove',e=>{if(RM||e.pointerType==='touch')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('#plane').style.setProperty('--px',`${x*8}deg`);$('#plane').style.setProperty('--py',`${-y*8}deg`)});
-const ST=[[A.length,'個已上線作品','#8ab4ff'],[103,'款益智小遊戲','#e3b0ff'],[57,'項行銷製作服務','#ff6a45'],[16,'個工種的公標案測驗','#86b086']];
-$('#stats').innerHTML=ST.map(([v,l,c])=>`<div class="stat" style="--c:${c}"><b data-v="${v}">0</b><span>${l}</span></div>`).join('');
+const ST=[[A.length,'個','網站作品','全部已上線','#8ab4ff'],[103,'款','小遊戲','益智合輯','#e3b0ff'],[57,'項','行銷代製服務','MarkPilot','#ff6a45'],[19,'種','工種的政府標案資格測驗','匠心文管','#86b086']];
+$('#stats').innerHTML=ST.map(([v,k,l,s,c])=>`<div class="stat" style="--c:${c}"><p><b data-v="${v}">0</b> ${k}</p><strong>${l}</strong><span>${s}</span></div>`).join('');
 const count=()=>$$('.stat b').forEach(b=>{const v=+b.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(v*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 
 /* ---------- hero ring ---------- */
