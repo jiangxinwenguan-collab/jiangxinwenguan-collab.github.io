@@ -78,7 +78,7 @@ img{user-select:none;-webkit-user-drag:none}
 .hr{position:relative;z-index:2;display:grid;gap:14px;justify-items:center}
 .stage{perspective:1300px;width:100%;height:clamp(380px,62vh,620px);display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
 .stage:active{cursor:grabbing}
-.ring{position:relative;width:clamp(150px,15vw,240px);height:clamp(220px,22vw,340px);transform-style:preserve-3d}
+.ring{position:relative;width:clamp(134px,15vw,240px);height:clamp(220px,22vw,340px);transform-style:preserve-3d}
 .card{position:absolute;inset:0;border-radius:22px;transform-style:preserve-3d;transition:box-shadow .3s}
 .card>div{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,#202836,#10151c)}
 .card .cf{display:flex;flex-direction:column}
@@ -336,7 +336,7 @@ $('#ring').innerHTML=A.map((a,i)=>`<div class="card" tabindex="0" role="link" da
 const ring=$('#ring'),cards=$$('.card');
 let rot=0,vel=0,drag=null,moved=0,last=performance.now();
 let RR=0;const R=()=>RR;
-function place(){RR=ring.offsetWidth*(innerWidth<600?1.1:1.3);const rr=RR;cards.forEach((c,i)=>{c.style.transform=`rotateY(${i*360/N}deg) translateZ(${rr}px)`})}
+function place(){const w=ring.offsetWidth;/* radius grows with the number of works so neighbours never overlap */RR=(w+(innerWidth<600?10:18))/2/Math.tan(Math.PI/Math.max(3,N));const rr=RR;cards.forEach((c,i)=>{c.style.transform=`rotateY(${i*360/N}deg) translateZ(${rr}px)`})}
 place();addEventListener('resize',place);
 let heroOn=true;
 function tick(t){const dt=Math.min(50,t-last);last=t;if(!heroOn){ringRaf=0;return}
