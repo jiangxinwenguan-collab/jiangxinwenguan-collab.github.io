@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/showcase/clarity/"><title>預覽畫面清晰度：四種方案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1118;color:#eef1f6;font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:760px;margin:auto;padding:28px 18px 80px}h1{font-size:26px;line-height:1.35;margin:0 0 8px}h2{font-size:21px;margin:0 0 4px}p{margin:0 0 14px;color:#b3bccb}
+section{padding:34px 0;border-top:1px solid #263040;margin-top:34px}img{display:block;max-width:100%}
+.shot{border-radius:12px;width:100%}figure{margin:0 0 12px}figcaption{font-size:14px;color:#8f9bb0;padding-top:6px}
+.btn{display:inline-block;min-height:44px;padding:9px 18px;border-radius:22px;border:1px solid #4a5870;background:#1a2230;color:#fff;font:inherit;text-decoration:none;cursor:pointer}.btn[aria-pressed=true]{background:#86b086;color:#0d1118;border-color:#86b086}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.lap{border:7px solid #15171b;border-radius:12px 12px 0 0;overflow:hidden;background:#15171b;outline:1px solid #6d6b67}.lap img{width:100%}
+.deck{height:13px;margin:0 -10px;border-radius:2px 2px 12px 12px;background:linear-gradient(#c9c6c0,#7f7c77)}
+.pho{width:min(300px,82vw);margin:auto;border:8px solid #15171b;border-radius:44px;outline:2px solid #8a8782;overflow:hidden;background:#f3f1eb;position:relative}
+.pho .scr{aspect-ratio:390/800;overflow:auto;border-radius:36px;scrollbar-width:none}.pho .scr img{width:100%}
+.scene{perspective:1400px;padding:4px 10px}.turn .dev{animation:t 1.3s cubic-bezier(.2,.8,.2,1)}@keyframes t{from{transform:rotateY(-75deg) rotateX(12deg) scale(.8)}to{transform:none}}
+.pan{height:330px;overflow:auto;background:#f3f1eb}.pan img{width:1000px;max-width:none}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 14px}.cards figure{flex:none;width:min(350px,86vw);scroll-snap-align:center}.cards img{border-radius:14px}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.turn .dev{animation:none}}
+</style></head><body><main>
+<h1>預覽畫面清晰度：四種方案</h1><p>都用匠心文管當例子，請直接用手機滑、點、比較。正式網站還沒有任何改動。</p>
+<figure><img class="shot" src="before.webp" alt="目前的 3D 電腦與手機"><figcaption>目前的樣子（以 iPhone 尺寸模擬）</figcaption></figure>
+<section><h2>方案一：3D 照舊，畫質拉滿</h2><p>外觀和旋轉都不變，只把 3D 畫到手機螢幕的原生解析度。字會銳利，但仍然很小，要拉近才好讀。</p>
+<figure><img class="shot" src="after.webp" alt="提高畫質後的 3D 電腦與手機"><figcaption>同角度、同大小，改成原生解析度</figcaption></figure><a class="btn" href="a.html#jiangxin-wenguan">打開可旋轉的實際版本</a></section>
+<section><h2>方案二：3D 轉場，正面大圖</h2><p>裝置轉進來後停在正面，螢幕是原圖直接顯示。一次只看一台，占滿寬度。代價是不能再自由 360 度旋轉。</p>
+<div class="scene turn" id="b"><div class="dev" data-v="pho"><div class="pho"><img src="m3x.webp" alt="匠心文管手機畫面"></div></div><div class="dev" data-v="lap" hidden><div class="lap"><img src="d2x.webp" alt="匠心文管電腦畫面"></div><div class="deck"></div></div></div>
+<div class="row"><button class="btn" data-b="pho" aria-pressed="true">看手機</button><button class="btn" data-b="lap" aria-pressed="false">看電腦</button></div></section>
+<section><h2>方案三：可以滑的長畫面</h2><p>外框裡放整頁截圖，訪客在框內上下滑，像真的在用。電腦版放大到讀得到字，可以左右拖。代價是檔案較大，手指停在框內時會先滑到框裡的畫面。</p>
+<div class="pho"><div class="scr" tabindex="0" aria-label="可捲動的手機畫面"><img src="full-m.webp" alt="匠心文管手機版整頁" loading="lazy"></div></div><div style="height:26px"></div>
+<div class="lap"><div class="pan" tabindex="0" aria-label="可拖曳的電腦畫面"><img src="full-d.webp" alt="匠心文管電腦版整頁" loading="lazy"></div></div></section>
+<section><h2>方案四：不模擬裝置，只放重點特寫</h2><p>拿掉電腦和手機外框，把最有說服力的功能區塊剪下來放大，一張講一件事。字最大、載入最快，代價是沒有 3D 展示感。</p>
+<div class="cards"><figure><img src="crop1.webp" alt="自動整理契約"><figcaption>上傳契約，自動整理期限</figcaption></figure><figure><img src="crop2.webp" alt="工種查詢"><figcaption>選工種，看能投什麼標</figcaption></figure><figure><img src="crop3.webp" alt="專案總覽"><figcaption>金額、成本、進度一頁看完</figcaption></figure><figure><img src="crop4.webp" alt="標案媒合"><figcaption>每天比對適合的標案</figcaption></figure></div></section>
+</main><script>
+document.querySelector('.pan').scrollLeft=130;
+const b=document.getElementById('b');document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{document.querySelectorAll('[data-b]').forEach(y=>y.setAttribute('aria-pressed',y===x));b.querySelectorAll('.dev').forEach(d=>d.hidden=d.dataset.v!==x.dataset.b)})
+</script></body></html>
