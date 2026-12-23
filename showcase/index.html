@@ -381,8 +381,9 @@ const G3=(()=>{try{const c=document.createElement('canvas');return !!(window.THR
 let E=null;
 if(G3){
  const T=THREE;
- const renderer=new T.WebGLRenderer({antialias:(devicePixelRatio||1)<1.5,alpha:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ /* draw at the screen's own resolution (about 4 MP at most); q steps down only when frames stay under ~25 fps */
+ let q=0;const ratio=(w,h)=>{const d=devicePixelRatio||1,r=Math.min(d,3,Math.sqrt(4e6/Math.max(1,w*h)));return q<2?r:Math.min(r,q===2?2:1.5)};
  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;let shF=0;
  const scene=new T.Scene();
@@ -411,7 +412,10 @@ if(G3){
  function slab(w,h,d,r,b){const g=new T.ExtrudeGeometry(rrShape(w-2*b,h-2*b,Math.max(.005,r-b)),{depth:Math.max(.001,d-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:5,curveSegments:14});g.translate(0,0,-(d-2*b)/2);g.computeVertexNormals();return g}
  function rrGeo(w,h,r,ih=h){const s=new T.Shape(),x=w/2-r,y=h/2-r;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.absarc(x,-y,r,-Math.PI/2,0);s.lineTo(w/2,y);s.absarc(x,y,r,0,Math.PI/2);s.lineTo(-x,h/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.lineTo(-w/2,-y);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);
   const g=new T.ShapeGeometry(s,6),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,(p.getY(i)+h/2)/ih);return g}
- function screenMesh(geo,src,env=.5,ro=.07){return new T.Mesh(geo,new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex(src),roughness:ro,metalness:0,envMapIntensity:env,toneMapped:false}))}
+ function screenMesh(geo,src,env=.18,ro=.07){const m=new T.MeshStandardMaterial({color:0,emissive:0xffffff,emissiveMap:tex(src),roughness:ro,metalness:0,envMapIntensity:env,toneMapped:false});
+  /* sharper mip level so small text on the screens stays crisp */
+  m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',T.ShaderChunk.emissivemap_fragment.replace('texture2D( emissiveMap, vUv )','texture2D( emissiveMap, vUv, -0.6 )'))};
+  return new T.Mesh(geo,m)}
  const GLOSS_BLK=new T.MeshStandardMaterial({color:0x050608,roughness:.06,metalness:.1,envMapIntensity:.55});
  const LAP_BLK=new T.MeshStandardMaterial({color:0x050608,roughness:.03,metalness:.1,envMapIntensity:.22});
  const MATTE_BLK=new T.MeshStandardMaterial({color:0x0b0c0f,roughness:.7,metalness:.1});
@@ -438,7 +442,7 @@ if(G3){
   const hinge=new T.Group();hinge.position.set(0,TOP+.005,-D/2+.04);g.add(hinge);
   const lidH=2.1,LT=.07;const lid=shine(new T.Mesh(RB(W,lidH,LT,.035),metal(0x8e8b85)));lid.position.set(0,lidH/2,0);hinge.add(lid);
   const front=new T.Mesh(rrGeo(W-.03,lidH-.03,.06),LAP_BLK);front.position.set(0,lidH/2,LT/2+.0005);hinge.add(front);
-  const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0],.12,.03);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
+  const sw=3.08,shh=1.9,sy=.13+shh/2;const scr=screenMesh(rrGeo(sw,shh,.035),a.D[0],.04,.03);scr.position.set(0,sy,LT/2+.0015);hinge.add(scr);
   const notch=new T.Mesh(rrGeo(.34,.075,.03),GLOSS_BLK);notch.position.set(0,sy+shh/2-.03,LT/2+.0025);hinge.add(notch);
   const camDot=new T.Mesh(new T.CircleGeometry(.014,16),new T.MeshStandardMaterial({color:0x101a2e,roughness:.05,metalness:.6}));camDot.position.set(0,sy+shh/2-.025,LT/2+.003);hinge.add(camDot);
   const logo=new T.Mesh(new T.PlaneGeometry(.5,.5),new T.MeshBasicMaterial({map:tex(`img/${a.id}-logo.png?v=2`),transparent:true,toneMapped:false}));logo.position.set(0,lidH/2,-LT/2-.001);logo.rotation.y=Math.PI;hinge.add(logo);
@@ -479,16 +483,16 @@ if(G3){
  let tw=null;
  function goView(v){const s=view[v],fp=camera.position.clone(),ft=controls.target.clone(),tt=new T.Vector3(...s.t),fit=Math.max(1,1.52/camera.aspect),tp=new T.Vector3(...s.p).sub(tt).multiplyScalar(fit).add(tt),st=performance.now();tw=n=>{const k=RM?1:Math.min(1,(n-st)/900),e=1-(1-k)**3;camera.position.lerpVectors(fp,tp,e);controls.target.lerpVectors(ft,tt,e);if(k>=1)tw=null}}
  function layFans(){const o=cur;if(!o)return;const n=o.fans.length;o.fans.forEach((p,k)=>{let d=(k-fanI+n)%n;if(d>n/2)d-=n;p.userData.to={x:d*1.75,z:-Math.abs(d)*1.1,ry:-d*.45,v:Math.abs(d)<=1.5}})}
- function size(){if(!sec)return;const b=sec.querySelector('.orbit').getBoundingClientRect();renderer.setSize(b.width,b.height,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';camera.aspect=b.width/b.height;camera.fitAspect=camera.aspect;camera.updateProjectionMatrix()}
+ function size(){if(!sec)return;const b=sec.querySelector('.orbit').getBoundingClientRect();renderer.setPixelRatio(ratio(b.width,b.height));renderer.setSize(b.width,b.height,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';camera.aspect=b.width/b.height;camera.fitAspect=camera.aspect;camera.updateProjectionMatrix()}
  addEventListener('resize',size);
  function loop(n){if(!run||!appVis.size){run=false;return}requestAnimationFrame(loop);const t=(n-t0)/1000;
   if(tw)tw(n);controls.update();
   if(cur){if(cur.P&&!RM)cur.P.position.y=1.12+Math.sin(t*1.6)*.05;
    cur.fans.forEach(p=>{const to=p.userData.to;if(!to)return;p.position.x+=(to.x-p.position.x)*.1;p.position.z+=(to.z-p.position.z)*.1;p.rotation.y+=(to.ry-p.rotation.y)*.1;p.visible=to.v;if(!RM)p.position.y=1.45+Math.sin(t*1.4+p.position.x)*.04});
    [cur.L?.userData.scr,cur.P?.userData.scr].forEach(m=>{if(m&&m.scale.y<1)m.scale.y=Math.min(1,m.scale.y+.08)})}
-  if(shF++%3===0)renderer.shadowMap.needsUpdate=true;
+  if(shF++%(q?6:3)===0)renderer.shadowMap.needsUpdate=true;
   const fd=n-(loop.l||n);loop.l=n;if(fd>0&&fd<200){loop.a=(loop.a||16)*.95+fd*.05;loop.c=(loop.c||0)+1;
-   if(loop.c>90&&loop.a>24&&!loop.low){loop.low=1;renderer.setPixelRatio(1);size();key.shadow.mapSize.set(512,512);key.shadow.map?.dispose();key.shadow.map=null}}
+   if(loop.c>90&&loop.a>40&&q<3){q++;loop.c=0;loop.a=16;if(q===1){key.shadow.mapSize.set(512,512);key.shadow.map?.dispose();key.shadow.map=null}else size()}}
   renderer.render(scene,camera)}
  function attach(s,a){if(sec===s)return;sec=s;const o=build(a);if(cur)scene.remove(cur.root);cur=o;scene.add(o.root);s.querySelector('.orbit').appendChild(renderer.domElement);size();
   focus=a.solo?'solo':'all';const v=view[focus];camera.position.set(v.p[0]+(a.solo?0:3.5),v.p[1]+2,v.p[2]+3);controls.target.set(...v.t);goView(focus);if(a.solo){fanI=s._di||0;layFans()}
